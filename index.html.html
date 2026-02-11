@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Valentine 💖</title>
+
+<style>
+
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #d81b60, #ff4081);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Comic Sans MS', cursive;
+        overflow: hidden;
+    }
+
+    /* Card */
+    .card {
+        background: #fff8e1;
+        padding: 40px;
+        border-radius: 25px;
+        text-align: center;
+        width: 320px;
+        box-shadow: 0 0 25px rgba(0,0,0,0.3);
+        animation: pop 1s ease;
+        position: relative;
+        z-index: 2;
+    }
+
+    @keyframes pop {
+        0% {transform: scale(0);}
+        100% {transform: scale(1);}
+    }
+
+    h1 {
+        color: #d81b60;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%,100% {transform: translateY(0);}
+        50% {transform: translateY(-10px);}
+    }
+
+    p {
+        font-size: 20px;
+        color: #555;
+    }
+
+    /* Buttons */
+    button {
+        padding: 12px 28px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background: #4caf50;
+        color: white;
+        box-shadow: 0 0 10px #4caf50;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background: #f44336;
+        color: white;
+        box-shadow: 0 0 10px #f44336;
+        position: relative;
+    }
+
+    /* Love Message */
+    #message {
+        display: none;
+        font-size: 24px;
+        color: #d81b60;
+        margin-top: 20px;
+        animation: glow 2s infinite;
+    }
+
+    @keyframes glow {
+        0% {text-shadow: 0 0 5px pink;}
+        50% {text-shadow: 0 0 20px hotpink;}
+        100% {text-shadow: 0 0 5px pink;}
+    }
+
+    /* Hearts */
+    .heart {
+        position: absolute;
+        color: #fff8e1;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+
+    /* Sparkles */
+    .sparkle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: white;
+        border-radius: 50%;
+        animation: sparkle 1s linear infinite;
+    }
+
+    @keyframes sparkle {
+        0% {opacity: 1;}
+        100% {opacity: 0;}
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Card -->
+<div class="card">
+
+    <h1 id="title"></h1>
+
+    <p>Will you be my Valentine? 💘</p>
+
+    <button id="yesBtn" onclick="sayYes()">YES 💚</button>
+    <button id="noBtn" onmouseover="moveNo()">NO ❤️</button>
+
+    <div id="message"></div>
+
+</div>
+
+<script>
+
+    /* Change His Name Here */
+    const boy = "My Love 💖";   // Put his real name
+
+    /* Title Text */
+    document.getElementById("title").innerHTML =
+        `Hey ${boy}! 💖<br>I Love You 😘💞`;
+
+    /* YES Button */
+    function sayYes() {
+
+        document.getElementById("message").innerHTML =
+        `💞 Yayyy!! 💞<br>
+         I Love You So Much 😍<br>
+         You Are My Forever Valentine 💍💖`;
+
+        document.getElementById("message").style.display = "block";
+
+        createHearts(50);
+        createSparkles(100);
+    }
+
+    /* NO Button Runs Away */
+    function moveNo() {
+
+        let btn = document.getElementById("noBtn");
+
+        let x = Math.random() * 250 - 125;
+        let y = Math.random() * 250 - 125;
+
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    /* Floating Hearts */
+    function createHearts(count) {
+
+        for (let i = 0; i < count; i++) {
+
+            let heart = document.createElement("div");
+
+            heart.className = "heart";
+            heart.innerHTML = "❤";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (15 + Math.random() * 25) + "px";
+            heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 7000);
+        }
+    }
+
+    /* Sparkle Effect */
+    function createSparkles(count) {
+
+        for (let i = 0; i < count; i++) {
+
+            let sp = document.createElement("div");
+
+            sp.className = "sparkle";
+
+            sp.style.left = Math.random() * 100 + "vw";
+            sp.style.top = Math.random() * 100 + "vh";
+
+            document.body.appendChild(sp);
+
+            setTimeout(() => sp.remove(), 1000);
+        }
+    }
+
+    /* Background Hearts */
+    setInterval(() => createHearts(3), 1000);
+
+</script>
+
+</body>
+</html>
